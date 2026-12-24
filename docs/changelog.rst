@@ -7,6 +7,7 @@ Unreleased
 Added
 ~~~~~
 
+-  :ref:`schema-report`: Add ``--vocabulary`` to list schema keywords, types and formats.
 -  Add support for Python 3.15.
 
 Removed
