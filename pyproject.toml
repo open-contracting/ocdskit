@@ -24,6 +24,7 @@ requires-python = ">=3.11"
 dependencies = [
     "concepts",
     "ijson>=2.5",
+    "jsonpointer",
     "jsonref",
     "jsonschema",
     "ocdsmerge>=0.6",
@@ -41,7 +42,6 @@ perf = [
 ]
 test = [
     "coverage",
-    "jsonpointer",
     "libcove>=0.32.1",
     "pytest<9.2",  # https://github.com/ionelmc/pytest-benchmark/issues/321
     "pytest-benchmark",

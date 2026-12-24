@@ -73,17 +73,24 @@ For the Python API, see :meth:`ocdskit.mapping_sheet.mapping_sheet`.
 schema-report
 -------------
 
-Reports details of a JSON Schema (open and closed codelists, definitions that can use a common $ref in the versioned release schema).
+Reports details of the JSON Schema in the specified file.
 
 Optional arguments:
 
---no-codelists          skip reporting open and closed codelists
---no-definitions        skip reporting definitions that can use a common $ref in the versioned release schema
+--field-count           report the number of fields
+--codelists             report open and closed codelists
+--definitions           report definitions that can use a common $ref in the versioned release schema
+--vocabulary            report the distinct schema keywords, types and string formats in sorted order
 --min-occurrences       report definitions that occur at least this many times (default 5)
 
 .. code-block:: bash
 
-    cat path/to/release-schema.json | ocdskit schema-report
+    ocdskit schema-report path/to/release-schema.json --vocabulary
+
+The vocabulary report inspects schema positions (including definitions), not field names or data in examples.
+It follows ``$ref`` pointers within the schema and to JSON files in the input directory or its subdirectories.
+The vocabulary option does not download referenced schemas. An unresolved reference produces an error instead of a partial inventory.
+This is a static inventory, not validation or evaluation of dynamic references.
 
 .. _schema-strict:
 
