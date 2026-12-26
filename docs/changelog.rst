@@ -9,6 +9,11 @@ Added
 
 -  Add support for Python 3.15.
 
+Fixed
+~~~~~
+
+-  Reject zero and negative package sizes when packaging or splitting releases and records.
+
 Removed
 ~~~~~~~
 

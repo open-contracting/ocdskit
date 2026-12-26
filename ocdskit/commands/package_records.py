@@ -1,5 +1,5 @@
 from ocdskit.combine import package_records
-from ocdskit.commands.base import OCDSCommand
+from ocdskit.commands.base import OCDSCommand, positive_int
 from ocdskit.util import grouper
 
 
@@ -9,7 +9,7 @@ class Command(OCDSCommand):
 
     def add_arguments(self):
         self.add_argument("extension", help="add this extension to the package", nargs="*")
-        self.add_argument("--size", type=int, help="the maximum number of records per package")
+        self.add_argument("--size", type=positive_int, help="the maximum number of records per package")
 
         self.add_package_arguments("record")
 

@@ -1,8 +1,16 @@
+import argparse
 import os
 import sys
 from abc import ABC, abstractmethod
 
 from ocdskit.util import ijson, iterencode, json_dumps
+
+
+def positive_int(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
 
 
 class StandardInputReader:

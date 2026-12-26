@@ -1,4 +1,4 @@
-from ocdskit.commands.base import OCDSCommand
+from ocdskit.commands.base import OCDSCommand, positive_int
 
 
 class Command(OCDSCommand):
@@ -6,7 +6,7 @@ class Command(OCDSCommand):
     help = "reads record packages from standard input, and prints many record packages for each"
 
     def add_arguments(self):
-        self.add_argument("size", type=int, help="the number of records per package")
+        self.add_argument("size", type=positive_int, help="the number of records per package")
 
     def handle(self):
         # See exploration of not reading each input into memory: https://github.com/open-contracting/ocdskit/issues/118
