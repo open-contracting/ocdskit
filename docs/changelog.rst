@@ -9,6 +9,11 @@ Added
 
 -  Add support for Python 3.15.
 
+Fixed
+~~~~~
+
+-  :ref:`set-closed-codelist-enums`: Keep shared codelists unchanged when adding null to nullable fields, and repair duplicate enum entries.
+
 Removed
 ~~~~~~~
 
