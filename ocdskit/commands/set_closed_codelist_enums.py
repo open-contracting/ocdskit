@@ -81,16 +81,16 @@ class Command(BaseCommand):
             self.codelists_seen.add(data["codelist"])
 
             if not data["openCodelist"]:
-                codes = self.codelists[data["codelist"]]
+                codes = self.codelists[data["codelist"]].copy()
 
                 types = _cast_as_list(data["type"])
 
                 if "string" in types:
                     if "null" in types:
                         codes.append(None)
-                    if "enum" not in data or set(data["enum"]) != set(codes):
+                    if _enum_needs_update(data, codes):
                         data["enum"] = codes
-                elif "array" in types and ("enum" not in data["items"] or set(data["items"]["enum"]) != set(codes)):
+                elif "array" in types and _enum_needs_update(data["items"], codes):
                     data["items"]["enum"] = codes
 
         return data
@@ -113,3 +113,9 @@ class Command(BaseCommand):
                             with open(path, "w") as f:
                                 json_dump(data, f, indent=2)
                                 f.write("\n")
+
+
+def _enum_needs_update(schema, codes):
+    # Ignore ordering, but repair duplicated values from previously generated schemas.
+    enum = schema.get("enum")
+    return enum is None or len(enum) != len(codes) or set(enum) != set(codes)
