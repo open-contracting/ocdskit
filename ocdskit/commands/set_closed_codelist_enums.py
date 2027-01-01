@@ -81,7 +81,7 @@ class Command(BaseCommand):
             self.codelists_seen.add(data["codelist"])
 
             if not data["openCodelist"]:
-                codes = self.codelists[data["codelist"]]
+                codes = self.codelists[data["codelist"]].copy()
 
                 types = _cast_as_list(data["type"])
 

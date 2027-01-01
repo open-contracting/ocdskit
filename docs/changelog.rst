@@ -14,6 +14,11 @@ Removed
 
 -  Drop support for Python 3.10.
 
+Fixed
+~~~~~
+
+-  :ref:`set-closed-codelist-enums`: Add ``null`` to the ``enum`` of nullable fields only, and only once, if fields share a codelist.
+
 1.7.0 (2026-06-29)
 ------------------
 

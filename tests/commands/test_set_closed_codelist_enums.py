@@ -1,3 +1,4 @@
+import json
 import os.path
 from tempfile import TemporaryDirectory
 
@@ -246,3 +247,25 @@ def test_modified_codelists(capsys, monkeypatch, tmpdir):
         assert_command(capsys, monkeypatch, main, ["set-closed-codelist-enums", str(tmpdir), d], "")
         with open(os.path.join(d, "release-schema.json")) as f:
             assert f.read() == schema_with_modification
+
+
+def test_shared_codelist(capsys, monkeypatch, tmpdir):
+    path = tmpdir.join("release-schema.json")
+    path.write(
+        json.dumps(
+            {
+                "properties": {
+                    k: {"type": v, "codelist": "a.csv", "openCodelist": False}
+                    for k, v in {"null1": ["string", "null"], "null2": ["string", "null"], "string": "string"}.items()
+                }
+            }
+        )
+    )
+    tmpdir.mkdir("codelists").join("a.csv").write(codelist)
+
+    assert_command(capsys, monkeypatch, main, ["set-closed-codelist-enums", str(tmpdir)], "")
+    assert {k: v["enum"] for k, v in json.loads(path.read())["properties"].items()} == {
+        "null1": ["foo", "bar", None],
+        "null2": ["foo", "bar", None],
+        "string": ["foo", "bar"],
+    }
