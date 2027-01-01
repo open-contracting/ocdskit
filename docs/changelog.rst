@@ -432,11 +432,6 @@ Changed
 0.2.16 (2020-10-06)
 -------------------
 
-Fixed
-~~~~~
-
--  :ref:`upgrade`: If a party's ``roles`` field isn't a list of strings, no error occurs.
-
 Added
 ~~~~~
 
@@ -444,13 +439,13 @@ New CLI command:
 
 -  ``split-project-packages``
 
+Fixed
+~~~~~
+
+-  :ref:`upgrade`: If a party's ``roles`` field isn't a list of strings, no error occurs.
+
 0.2.15 (2020-09-30)
 -------------------
-
-Changed
-~~~~~~~
-
--  :ref:`upgrade`: If a party's ``roles`` field is a string, it is coerced to an array.
 
 Added
 ~~~~~
@@ -458,6 +453,11 @@ Added
 New CLI options:
 
 -  :ref:`mapping-sheet`: ``--no-deprecated``, ``--no-replace-refs``
+
+Changed
+~~~~~~~
+
+-  :ref:`upgrade`: If a party's ``roles`` field is a string, it is coerced to an array.
 
 0.2.14 (2020-09-16)
 -------------------
